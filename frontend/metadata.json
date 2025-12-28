@@ -1,0 +1,7 @@
+{
+  "name": "Medivault Online Medical Report System",
+  "description": "A comprehensive hospital management platform where patients can securely access medical reports, book appointments, and interact with an AI health assistant, while doctors and admins manage clinical workflows efficiently.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
