@@ -123,12 +123,14 @@ const Dashboard: React.FC<DashboardProps> = ({ user }) => {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-slate-900">Hello, {user.name} 👋</h2>
+        <h2 className="text-2xl font-bold text-slate-900">Hello, {user && <div>{user.name}</div>} 👋</h2>
         <p className="text-slate-500">Welcome to your health command center.</p>
       </div>
 
-      {user.role === UserRole.PATIENT && renderPatientDashboard()}
-      {(user.role === UserRole.ADMIN || user.role === UserRole.DOCTOR) && renderAdminDashboard()}
+      {/* {user.role === UserRole.PATIENT && renderPatientDashboard()}
+      {(user.role === UserRole.ADMIN || user.role === UserRole.DOCTOR) && renderAdminDashboard()} */}
+      {user?.role === UserRole.PATIENT && renderPatientDashboard()}
+{(user?.role === UserRole.ADMIN || user?.role === UserRole.DOCTOR) && renderAdminDashboard()}
     </div>
   );
 };

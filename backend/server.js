@@ -1,9 +1,10 @@
 import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
-import userRoutes from "./routes/userRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
 import cors from "cors";
+
 
 dotenv.config();
 connectDB();
@@ -14,8 +15,10 @@ app.use(cors()); // සෑම request එකකටම allow කරයි
 app.use(express.json());
 
 // routes  // apiendpoints
-app.use("/api/users", userRoutes); 
+
 app.use("/api/appointments", appointmentRoutes);
+app.use('/api/auth', authRoutes);
+
 app.use(cors({ origin: "http://localhost:3000" }));
 
 const PORT = process.env.PORT || 5000;

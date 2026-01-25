@@ -10,9 +10,9 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
-  avatar?: string;
-  specialization?: string; // For doctors
-  bloodGroup?: string; // For patients
+  avatar: string;
+  specialization: string; // For doctors
+  bloodGroup: string; // For patients
 }
 
 export interface MedicalReport {
